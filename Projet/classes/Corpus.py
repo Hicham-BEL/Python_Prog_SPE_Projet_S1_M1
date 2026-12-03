@@ -1,10 +1,21 @@
 class Corpus:
+
+    _instance = None
+
+    def __new__(cls, *args, **kwargs):
+        if cls._instance is None:
+            cls._instance = super().__new__(cls)
+        return cls._instance
+
     def __init__(self, nom, dict_auteurs, dict_docs):
+        if hasattr(self, "_initialise"): # Empêche d'initialiser deux fois le corpus. Les modifs peuvent se faire manuellement
+            return
         self.nom = nom
         self.authors = dict_auteurs
         self.id2doc = dict_docs
-        self.ndoc = int(len(id2doc))
+        self.ndoc = int(len(dict_docs))
         self.naut = int(len(dict_auteurs))
+        self._initialise = True
 
     def afficher_par_date(self, nb_doc):
         docs_tries = sorted(self.id2doc.values(), key = lambda doc: doc.date)

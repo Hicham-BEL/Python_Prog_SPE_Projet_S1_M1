@@ -64,3 +64,30 @@ class ArxivDocument(Document):
     
     def getType(self):
         return self.origine
+
+
+def creer_document(entree, source="arxiv"):
+    
+    if source == "arxiv":
+        return ArxivDocument(
+            titre=entree["title"],
+            auteur=entree["author"],
+            date=entree["published"],
+            url=entree["id"],
+            texte=entree.get("summary", ""),
+            commentaires_auteurs=entree.get("arxiv:comment"),
+        )
+    
+    elif source == "hackernews":
+        return HackerNewsDocument(
+            titre=entree["title"],
+            auteur=entree["author"],
+            date=entree["created"],
+            url=entree["id"],
+            texte=entree.get("selftext", ""),
+            id=entree["id"],
+            children=entree.get("children"),
+        )
+    
+    else:
+        raise ValueError(f"Source inconnue : {source}")
