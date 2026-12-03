@@ -42,8 +42,8 @@ class HackerNewsDocument(Document):
 
 
 class ArxivDocument(Document):
-    def __init__(self, titre, auteur, date, url, texte, commentaires_auteurs=None):
-        super().__init__(titre, auteur, date, url, texte, origine = "Arxiv")
+    def __init__(self, titre, auteur, date, url, texte, commentaires_auteurs=None, origine = "Arxiv"):
+        super().__init__(titre, auteur, date, url, texte)
         if commentaires_auteurs is None:    
             self.commentaires_auteurs = []
         else:
