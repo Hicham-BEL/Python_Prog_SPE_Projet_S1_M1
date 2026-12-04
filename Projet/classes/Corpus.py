@@ -1,3 +1,6 @@
+import re
+import pandas as pd
+
 class Corpus:
 
     _instance = None
@@ -48,3 +51,93 @@ class Corpus:
         self.id2doc = corpus_load.id2doc
         self.ndoc = corpus_load.ndoc
         self.naut = corpus_load.naut
+
+    def search(self, mot):
+        if self._texte_complet is None:
+            
+            self._texte_complet = " ".join( # Join avec un espace tous les textes contenus dans les docs
+                getattr(doc, "texte", "") for doc in self.id2doc.values()) # Pour chaque texte de document stocké dans le dictionnaire
+        
+        return re.findall(mot, self._texte_complet) # Rend les passages du mot
+
+
+    def concorde(self, expression, taille_contexte=30):
+        
+        if self._texte_complet is None:
+            self._texte_complet = " ".join(
+                getattr(doc, "texte", "") for doc in self.id2doc.values()
+            )
+        
+        motif = re.compile(
+            r"(?P<gauche>.{0,%d})(?P<motif>%s)(?P<droite>.{0,%d})"
+            % (taille_contexte, expression, taille_contexte)
+        )
+        
+        resultats = []
+        for m in motif.finditer(self._texte_complet):
+            resultats.append({
+                "contexte gauche": m.group("gauche"),
+                "motif trouvé":   m.group("motif"),
+                "contexte droit": m.group("droite"),
+            })
+        
+        return pd.DataFrame(resultats)
+
+
+    def supprimer_balises(texte):
+
+        if texte is None:
+            return ""
+            
+        return re.sub(r"<[^>]+>", " ", texte)
+
+    def nettoyer_texte(texte):
+
+        if texte is None:
+            return ""
+
+        texte = supprimer_balises(texte)
+        texte = texte.lower()
+        texte = texte.replace("\n", " ")
+        return texte
+
+    import re
+
+    def construire_vocabulaire(corpus):
+        vocab = set() # permet d'éléminer les doublons
+        for doc in corpus.id2doc.values():
+            texte = doc.texte.lower() if doc.texte else ""
+            mots = re.split(r"[\s\.,;:!?\"'()\[\]{}<>\-_/\\]+", texte)# split sur espace, tabulation, ponctuation# split sur espace, tabulation, ponctuation
+            vocab.update(mot for mot in mots if mot)
+
+            vocab_trie = sorted(vocab)
+            dictionnaire = {}
+            for i, mot in enumerate(vocab_trie):
+                dictionnaire[mot] = i
+
+            return dictionnaire
+
+
+    def construire_freq(corpus):
+        freq = {}
+        df   = {}
+        
+        for doc in corpus.id2doc.values():
+            texte = doc.texte.lower() if doc.texte else ""
+            mots = re.split(r"[\s\.,;:!?\"'()\[\]{}<>\-_/\\]+", texte)
+            
+            mots_du_doc = set(mot for mot in mots if mot)
+            
+            for mot in mots:
+                if mot:
+                    freq[mot] = freq.get(mot, 0) + 1
+            for mot in mots_du_doc:
+                df[mot] = df.get(mot, 0) + 1
+        
+        data = [
+            {"mot": mot, "tf": freq[mot], "df": df[mot]}
+            for mot in freq
+        ]
+        df_table = pd.DataFrame(data)
+        df_table = df_table.sort_values("tf", ascending=False).reset_index(drop=True)
+        return df_table

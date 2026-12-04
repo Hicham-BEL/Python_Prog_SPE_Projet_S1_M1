@@ -41,6 +41,7 @@ class HackerNewsDocument(Document):
         return self.origine
 
 
+
 class ArxivDocument(Document):
     def __init__(self, titre, auteur, date, url, texte, commentaires_auteurs=None, origine = "Arxiv"):
         super().__init__(titre, auteur, date, url, texte)
