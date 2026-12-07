@@ -1,15 +1,15 @@
 class Author:
     def __init__(self, name):
         self.name = name
-        self.ndoc = ndoc if ndoc is not None else 0
+        self.ndoc = 0
         self.production = dict()
 
     def add(self, doc):
-        self.production.append(doc)
+        self.production[self.ndoc] = doc
         self.ndoc = len(self.production)
 
     def __str__(self):
-        
+        all_titre = []
         if self.ndoc == 0:
             return f"Auteur : {self.name} - Aucun document"
         else:

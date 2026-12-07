@@ -46,7 +46,6 @@ def requete_arxiv(theme, docs):
         # Le champ contenant le contenu textuel est summary (le résumé de l'article).
         for entree in entrees:
             texte = entree["summary"].replace("\n", " ").strip()
-            origines.append("arxiv")
             docs.append(ArxivDocument(entree["title"], entree["author"], [entree["published"], entree["updated"]], entree["id"], texte, entree.get('arxiv:comment')))
             
 

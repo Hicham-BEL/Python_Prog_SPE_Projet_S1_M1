@@ -24,6 +24,7 @@ class HackerNewsDocument(Document):
         self.id = id
         self.children = children # Id des commentaires du post
         self.nb_commentaires = len(children) if children is not None else 0
+        self.origine = origine
 
     def get_nb_commentaires(self):
         return self.nb_commentaires
@@ -49,6 +50,7 @@ class ArxivDocument(Document):
             self.commentaires_auteurs = []
         else:
             self.commentaires_auteurs = commentaires_auteurs
+        self.origine = origine
         
     def get_commentaires_auteurs(self):
         return self.commentaires_auteurs

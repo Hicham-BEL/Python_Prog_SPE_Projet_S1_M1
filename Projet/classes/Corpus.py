@@ -1,5 +1,6 @@
 import re
 import pandas as pd
+import pickle
 
 class Corpus:
 
@@ -19,6 +20,7 @@ class Corpus:
         self.ndoc = int(len(dict_docs))
         self.naut = int(len(dict_auteurs))
         self._initialise = True
+        self._texte_complet = None
 
     def afficher_par_date(self, nb_doc):
         docs_tries = sorted(self.id2doc.values(), key = lambda doc: doc.date)
@@ -51,6 +53,7 @@ class Corpus:
         self.id2doc = corpus_load.id2doc
         self.ndoc = corpus_load.ndoc
         self.naut = corpus_load.naut
+        self._texte_complet = None
 
     def search(self, mot):
         if self._texte_complet is None:
@@ -84,46 +87,50 @@ class Corpus:
         return pd.DataFrame(resultats)
 
 
-    def supprimer_balises(texte):
+    def supprimer_balises(self, texte):
 
         if texte is None:
             return ""
             
         return re.sub(r"<[^>]+>", " ", texte)
 
-    def nettoyer_texte(texte):
+    def nettoyer_texte(self, texte):
 
         if texte is None:
             return ""
 
-        texte = supprimer_balises(texte)
+        texte = self.supprimer_balises(texte)
         texte = texte.lower()
         texte = texte.replace("\n", " ")
         return texte
 
-    import re
 
-    def construire_vocabulaire(corpus):
+    def construire_vocabulaire(self):
         vocab = set() # permet d'éléminer les doublons
-        for doc in corpus.id2doc.values():
-            texte = doc.texte.lower() if doc.texte else ""
+        for doc in self.id2doc.values():
+            texte = self.nettoyer_texte(doc.texte)
             mots = re.split(r"[\s\.,;:!?\"'()\[\]{}<>\-_/\\]+", texte)# split sur espace, tabulation, ponctuation# split sur espace, tabulation, ponctuation
             vocab.update(mot for mot in mots if mot)
 
-            vocab_trie = sorted(vocab)
-            dictionnaire = {}
-            for i, mot in enumerate(vocab_trie):
-                dictionnaire[mot] = i
+        vocab_trie = sorted(vocab)
+        dictionnaire = {}
+        for i, mot in enumerate(vocab_trie):
+            dictionnaire[mot] = {
+                "id": i,
+                "nb_occurrences": 0,
+                "nb_documents": 0
+            }
+        
+        self.vocab = dictionnaire
+        return dictionnaire
 
-            return dictionnaire
 
-
-    def construire_freq(corpus):
+    def construire_freq(self):
         freq = {}
         df   = {}
         
-        for doc in corpus.id2doc.values():
-            texte = doc.texte.lower() if doc.texte else ""
+        for doc in self.id2doc.values():
+            texte = self.nettoyer_texte(doc.texte)
             mots = re.split(r"[\s\.,;:!?\"'()\[\]{}<>\-_/\\]+", texte)
             
             mots_du_doc = set(mot for mot in mots if mot)
