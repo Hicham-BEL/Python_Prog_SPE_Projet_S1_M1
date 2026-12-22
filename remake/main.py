@@ -8,17 +8,17 @@ id2doc = {}
 origines = []
 id2aut = {}
 
-# requete_hacker_news(theme, id2doc, origines, id2aut)
-# requete_arxiv(theme, id2doc, origines, id2aut)
+requete_hacker_news(theme, id2doc, origines, id2aut)
+requete_arxiv(theme, id2doc, origines, id2aut)
 
 # test = Corpus(nom = "Copus_test", dict_auteurs= id2aut, dict_docs= id2doc)
 # test.afficher_par_date(3)
 # test.afficher_par_titre(3)
 # test.save("/home/User/Documents/Cours/M1/Python/github/Python_Prog_SPE_Projet_S1_M1/remake/test")
 
-test = Corpus(nom = "Copus_test", dict_auteurs= id2aut, dict_docs= id2doc)
-test.load("/home/User/Documents/Cours/M1/Python/github/Python_Prog_SPE_Projet_S1_M1/remake/test")
-test.afficher_par_titre(3)
+# test = Corpus(nom = "Copus_test", dict_auteurs= id2aut, dict_docs= id2doc)
+# test.load("/home/User/Documents/Cours/M1/Python/github/Python_Prog_SPE_Projet_S1_M1/remake/test")
+# test.afficher_par_titre(3)
 
 # print(id2doc)
 # print(id2aut)

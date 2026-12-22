@@ -32,7 +32,7 @@ def hits_to_list(hits, docs, origines, auteurs):
         date = datetime.fromisoformat(date.replace("Z", "+00:00"))
         auteur = hit.get("author")
 
-        doc = Document(titre = hit.get("title"), auteur = auteur, date = date, url = hit.get("url"), texte = texte)
+        doc = HackerNewsDocument(titre = hit.get("title"), auteur = auteur, date = date, url = hit.get("url"), texte = texte, children= hit.get("children"))
         auth = Author(name=auteur)
         
 
@@ -40,6 +40,7 @@ def hits_to_list(hits, docs, origines, auteurs):
         docs = doc_to_dict(doc, docs)
         origines.append("HackerNews")
             
+    # print(doc)
     return
 
 def requete_hacker_news(theme, docs, origines, auteurs): # Requête l'api, max 10000 requêtes / minutes
