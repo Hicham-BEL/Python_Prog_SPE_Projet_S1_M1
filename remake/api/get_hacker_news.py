@@ -44,7 +44,7 @@ def hits_to_list(hits, docs, origines, auteurs):
         docs = doc_to_dict(doc, docs)
         origines.append("HackerNews")
             
-    print(doc)
+    # print(doc)
     return
 
 def requete_hacker_news(theme, docs, origines, auteurs): # Requête l'api, max 10000 requêtes / minutes

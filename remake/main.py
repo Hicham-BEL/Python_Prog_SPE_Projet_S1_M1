@@ -38,6 +38,7 @@ test = Corpus(nom = "Copus_test", dict_auteurs= id2aut, dict_docs= id2doc)
 # df = pd.read_csv("corpus.csv", sep="\t")
 # print(df.shape)
 
-test.search("state")
+print(test.search("state"))
 
-test.concorde("state", 30)
+res = test.concorde("state", 30)
+print(res)
