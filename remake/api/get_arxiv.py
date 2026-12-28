@@ -31,19 +31,20 @@ def requete_arxiv(theme, docs, origines, auteurs):
 
     # Le champ contenant le contenu textuel est summary (le résumé de l'article).
     for entree in entrees:
-        texte = entree["summary"].replace("\n", " ").strip()
+        # texte = entree["summary"].replace("\n", " ").strip()
 
-        date = entree["published"]
-        date = datetime.fromisoformat(date.replace("Z", "+00:00"))
+        # date = entree["published"]
+        # date = datetime.fromisoformat(date.replace("Z", "+00:00"))
 
         auteur = entree["author"]
 
-        if "arxiv:comment" in entree.keys():
-            comm = entree["arxiv:comment"]
-        else:
-            comm = None
+        # if "arxiv:comment" in entree.keys():
+        #     comm = entree["arxiv:comment"]
+        # else:
+        #     comm = None
 
-        doc = ArxivDocument(titre = entree["title"], auteur = auteur, date = date,url = entree["link"], texte = texte, commentaires_auteurs= comm)
+        # doc = ArxivDocument(titre = entree["title"], auteur = auteur, date = date,url = entree["link"], texte = texte, commentaires_auteurs= comm)
+        doc = Document.creer_document(entree, source='arxiv')
 
         # Ajout permettant de gérer plusieurs auteurs, ils sont sous forme de liste de dictionnaires
         for aut in auteur:

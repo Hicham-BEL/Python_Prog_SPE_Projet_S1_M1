@@ -21,26 +21,30 @@ def get_json(url):
 def hits_to_list(hits, docs, origines, auteurs): 
 
     for hit in hits: # Dans un hit se trouve toutes les données qui nous intéresse
-        texte = hit.get("story_text")
-        if not texte:
-            texte = hit.get("title", "")
+
+
+        # texte = hit.get("story_text")
+        # if not texte:
+        #     texte = hit.get("title", "")
             
-        # Nettoyage des balises html dans le texte
-        texte = html.unescape(texte).replace("<p>", " ").strip()
+        # # Nettoyage des balises html dans le texte
+        # texte = html.unescape(texte).replace("<p>", " ").strip()
+        # dict_hit["texte"] = texte
 
-        date = hit.get("created_at")
-        date = datetime.fromisoformat(date.replace("Z", "+00:00"))
-        auteur = hit.get("author")
+        # date = hit.get("created_at")
+        # date = datetime.fromisoformat(date.replace("Z", "+00:00"))
+        # auteur = hit.get("author")
 
-        doc = HackerNewsDocument(titre = hit.get("title"), auteur = auteur, date = date, url = hit.get("url"), texte = texte, children= hit.get("children"))
-        auth = Author(name=auteur)
+        # doc = HackerNewsDocument(titre = hit.get("title"), auteur = auteur, date = date, url = hit.get("url"), texte = texte, children= hit.get("children"))
+        doc = Document.creer_document(entree= hit, source = 'hackernews')
+        auth = Author(name=hit.get("author"))
         
 
         auteurs = aut_to_dict(auth, auteurs, doc)
         docs = doc_to_dict(doc, docs)
         origines.append("HackerNews")
             
-    # print(doc)
+    print(doc)
     return
 
 def requete_hacker_news(theme, docs, origines, auteurs): # Requête l'api, max 10000 requêtes / minutes

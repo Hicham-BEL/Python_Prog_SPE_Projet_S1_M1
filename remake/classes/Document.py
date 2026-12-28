@@ -1,4 +1,58 @@
+import html
+import json
+from datetime import datetime, timezone
+
 class Document:
+
+    @classmethod
+    def creer_document(self, entree, source=""):
+
+        texte = entree["summary"].replace("\n", " ").strip()
+
+        date = entree["published"]
+        date = datetime.fromisoformat(date.replace("Z", "+00:00"))
+
+        if "arxiv:comment" in entree.keys():
+            comm = entree["arxiv:comment"]
+        else:
+            comm = None
+
+        if source == "arxiv":
+            return ArxivDocument(
+                titre=entree["title"],
+                auteur=entree["author"],
+                date=date,
+                url=entree["link"],
+                texte=texte,
+                commentaires_auteurs=comm,
+            )
+        
+        elif source == "hackernews":
+            # Texte
+            texte = entree.get("story_text")
+            if not texte:
+                texte = entree.get("title", "")
+            # Nettoyage des balises html dans le texte
+            texte = html.unescape(texte).replace("<p>", " ").strip()
+
+            # Date
+            date = entree.get("created_at")
+            date = datetime.fromisoformat(date.replace("Z", "+00:00"))
+
+            return HackerNewsDocument(
+
+                titre=entree.get("title"),
+                auteur=entree.get("author"),
+                date=date,
+                url=entree.get("url"),
+                texte=texte,
+                children=entree.get("children"),
+            )
+        
+        else:
+            raise ValueError(f"Source inconnue : {source}")
+
+
     def __init__(self, titre, auteur, date, url, texte, type = "Document"):
         self.titre = titre
         self.auteur = auteur
@@ -71,3 +125,4 @@ class ArxivDocument(Document):
     
     def getType(self):
         return self.type
+
