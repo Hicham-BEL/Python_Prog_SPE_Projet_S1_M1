@@ -7,17 +7,20 @@ class Document:
     @classmethod
     def creer_document(self, entree, source=""):
 
-        texte = entree["summary"].replace("\n", " ").strip()
-
-        date = entree["published"]
-        date = datetime.fromisoformat(date.replace("Z", "+00:00"))
-
-        if "arxiv:comment" in entree.keys():
-            comm = entree["arxiv:comment"]
-        else:
-            comm = None
 
         if source == "arxiv":
+
+            texte = entree["summary"].replace("\n", " ").strip()
+
+            date = entree["published"]
+            date = datetime.fromisoformat(date.replace("Z", "+00:00"))
+
+            if "arxiv:comment" in entree.keys():
+                comm = entree["arxiv:comment"]
+            else:
+                comm = None
+
+
             return ArxivDocument(
                 titre=entree["title"],
                 auteur=entree["author"],
