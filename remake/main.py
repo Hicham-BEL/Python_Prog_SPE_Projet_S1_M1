@@ -2,6 +2,7 @@ from api.get_hacker_news import *
 from api.get_arxiv import *
 import pandas as pd
 from classes.Corpus import *
+from classes.SearchEngine import *
 
 theme = "surveillance"
 id2doc = {}
@@ -43,8 +44,18 @@ test = Corpus(nom = "Copus_test", dict_auteurs= id2aut, dict_docs= id2doc)
 # res = test.concorde("state", 30)
 # print(res)
 
-res2 = test.construire_freq()
-res3 = test.construire_vocabulaire()
+# res2 = test.construire_freq()
+# res3 = test.construire_vocabulaire()
 
-print(res2)
-print(res3)
+# print(res2)
+# print(res3)
+
+moteur_recherche = SearchEngine(test)
+
+requete = input("Entrez votre recherche svp : ")
+resultats = moteur_recherche.search(requete, 5)
+
+if len(resultats) == 0:
+    print("Aucun document ne correspond à votre recherche !")
+else:
+    print(resultats)
