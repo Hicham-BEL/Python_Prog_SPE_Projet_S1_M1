@@ -38,7 +38,13 @@ test = Corpus(nom = "Copus_test", dict_auteurs= id2aut, dict_docs= id2doc)
 # df = pd.read_csv("corpus.csv", sep="\t")
 # print(df.shape)
 
-print(test.search("state"))
+# print(test.search("state"))
 
-res = test.concorde("state", 30)
-print(res)
+# res = test.concorde("state", 30)
+# print(res)
+
+res2 = test.construire_freq()
+res3 = test.construire_vocabulaire()
+
+print(res2)
+print(res3)
