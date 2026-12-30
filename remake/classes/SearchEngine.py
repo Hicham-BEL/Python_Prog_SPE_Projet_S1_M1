@@ -1,7 +1,8 @@
 import re
 import math
 import numpy as np
-import pandas as pd 
+import pandas as pd
+from tqdm.auto import tqdm
 from scipy.sparse import csr_matrix
 
 class SearchEngine:
@@ -18,7 +19,7 @@ class SearchEngine:
         valeur = [] # liste du nb d'occurences de chaque mot (dans le doc)
     
         compteur_doc = 0 # compteur du nb de documents
-        for doc in self.corpus.id2doc.values():
+        for doc in tqdm(self.corpus.id2doc.values(), desc= "Matrice TF", leave=True):
             texte = self.corpus.nettoyer_texte(doc.texte)
             mots = re.split(r"[\s\.,;:!?\"'()\[\]{}<>\-_/\\]+", texte)
     
@@ -69,7 +70,7 @@ class SearchEngine:
         nb_mots = len(self.vocab)
 
         compteur_doc = 0
-        for doc in self.corpus.id2doc.values():
+        for doc in tqdm(self.corpus.id2doc.values(), desc= "matrice TF-IDF", leave=True):
             texte = self.corpus.nettoyer_texte(doc.texte)
             mots = re.split(r"[\s\.,;:!?\"'()\[\]{}<>\-_/\\]+", texte)
 
@@ -126,7 +127,7 @@ class SearchEngine:
 
         resultat = []
 
-        for i, doc in enumerate(self.corpus.id2doc.values()):
+        for i, doc in tqdm(enumerate(self.corpus.id2doc.values()), leave=True, desc= "Search"):
             vecteur_doc = self.mat_TF_IDF[i].toarray()[0] # ligne du document sous la forme d'une liste simple
             norme_doc = math.sqrt(np.sum(vecteur_doc ** 2)) # longueur du doc (permet de mesurer la densité des mots sans avantager les doc les plus longs)
 
